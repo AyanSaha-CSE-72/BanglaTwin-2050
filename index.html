@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Helium AI">
+    <meta name="description" content="BanglaTwin 2050 - AI-powered Digital Twin Simulation Engine for Bangladesh's Future">
+    <meta name="keywords" content="Bangladesh, Digital Twin, AI Simulation, Climate Prediction, Future Forecast">
+    <title>BanglaTwin 2050 - Bangladesh Digital Twin Simulation Engine</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="grid-overlay"></div>
+        <div class="particles" id="particles"></div>
+        <div class="glow-orb glow-orb-1"></div>
+        <div class="glow-orb glow-orb-2"></div>
+        <div class="glow-orb glow-orb-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i data-lucide="globe" class="logo-icon"></i>
+                <span class="logo-text">BanglaTwin <span class="year">2050</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="#hero" class="nav-link">Home</a>
+                <a href="#dashboard" class="nav-link">Dashboard</a>
+                <a href="#map" class="nav-link">Digital Map</a>
+                <a href="#simulator" class="nav-link">Simulator</a>
+                <a href="#about" class="nav-link">About</a>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#hero" class="mobile-link">Home</a>
+        <a href="#dashboard" class="mobile-link">Dashboard</a>
+        <a href="#map" class="mobile-link">Digital Map</a>
+        <a href="#simulator" class="mobile-link">Simulator</a>
+        <a href="#about" class="mobile-link">About</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i data-lucide="cpu"></i>
+                <span>AI-Powered Prediction Engine</span>
+            </div>
+            <h1 class="hero-title">
+                <span class="title-main">BanglaTwin 2050</span>
+                <span class="title-glow">Digital Twin Simulation</span>
+            </h1>
+            <p class="hero-subtitle">
+                An Advanced AI Simulation Engine to Visualize and Predict the Future of Bangladesh
+            </p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-value" data-target="2050">0</div>
+                    <div class="stat-label">Target Year</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" data-target="64">0</div>
+                    <div class="stat-label">Districts Mapped</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" data-target="12">0</div>
+                    <div class="stat-label">AI Models</div>
+                </div>
+            </div>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('dashboard')">
+                    <i data-lucide="play"></i>
+                    <span>Start Simulation</span>
+                </button>
+                <button class="btn btn-secondary" onclick="scrollToSection('about')">
+                    <i data-lucide="info"></i>
+                    <span>Explore Features</span>
+                </button>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hologram-map">
+                <div class="map-rings">
+                    <div class="ring ring-1"></div>
+                    <div class="ring ring-2"></div>
+                    <div class="ring ring-3"></div>
+                </div>
+                <div class="map-shape">
+                    <svg viewBox="0 0 200 300" class="bangladesh-outline">
+                        <path d="M100,20 L180,60 L190,120 L170,180 L150,240 L100,280 L50,240 L30,180 L10,120 L20,60 Z" 
+                              fill="none" stroke="url(#mapGradient)" stroke-width="2"/>
+                        <defs>
+                            <linearGradient id="mapGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#00f5ff;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#0066ff;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="data-points">
+                    <div class="data-point" style="top: 20%; left: 50%;"></div>
+                    <div class="data-point" style="top: 40%; left: 30%;"></div>
+                    <div class="data-point" style="top: 60%; left: 70%;"></div>
+                    <div class="data-point" style="top: 80%; left: 50%;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Simulation Dashboard -->
+    <section id="dashboard" class="dashboard">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i data-lucide="activity"></i>
+                    AI Simulation Dashboard
+                </h2>
+                <p class="section-subtitle">Real-time predictive analytics for Bangladesh's future scenarios</p>
+            </div>
+            <div class="dashboard-grid">
+                <!-- Card 1: Flood & Rainfall -->
+                <div class="dashboard-card" data-modal="flood">
+                    <div class="card-icon">
+                        <i data-lucide="cloud-rain"></i>
+                    </div>
+                    <h3 class="card-title">Flood & Rainfall Forecast</h3>
+                    <div class="card-metric">
+                        <span class="metric-value">+45%</span>
+                        <span class="metric-label">Rainfall Increase by 2050</span>
+                    </div>
+                    <div class="risk-meter">
+                        <div class="risk-bar" style="width: 75%;"></div>
+                    </div>
+                    <div class="card-footer">
+                        <span class="risk-level high">High Risk</span>
+                        <i data-lucide="arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Card 2: Temperature -->
+                <div class="dashboard-card" data-modal="temperature">
+                    <div class="card-icon">
+                        <i data-lucide="thermometer"></i>
+                    </div>
+                    <h3 class="card-title">Heatwave & Temperature 2050</h3>
+                    <div class="card-metric">
+                        <span class="metric-value">+2.5°C</span>
+                        <span class="metric-label">Average Temperature Rise</span>
+                    </div>
+                    <div class="temp-timeline">
+                        <div class="timeline-bar"></div>
+                    </div>
+                    <div class="card-footer">
+                        <span class="risk-level medium">Medium Risk</span>
+                        <i data-lucide="arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Card 3: River Erosion -->
+                <div class="dashboard-card" data-modal="erosion">
+                    <div class="card-icon">
+                        <i data-lucide="waves"></i>
+                    </div>
+                    <h3 class="card-title">River Erosion Hotspots</h3>
+                    <div class="card-metric">
+                        <span class="metric-value">127</span>
+                        <span class="metric-label">Critical Zones Identified</span>
+                    </div>
+                    <div class="hotspot-map">
+                        <div class="hotspot" style="top: 30%; left: 40%;"></div>
+                        <div class="hotspot" style="top: 60%; left: 60%;"></div>
+                        <div class="hotspot" style="top: 80%; left: 30%;"></div>
+                    </div>
+                    <div class="card-footer">
+                        <span class="risk-level high">High Risk</span>
+                        <i data-lucide="arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Card 4: Air Quality -->
+                <div class="dashboard-card" data-modal="air">
+                    <div class="card-icon">
+                        <i data-lucide="wind"></i>
+                    </div>
+                    <h3 class="card-title">Air Quality Projection</h3>
+                    <div class="card-metric">
+                        <span class="metric-value">185</span>
+                        <span class="metric-label">AQI Forecast (Unhealthy)</span>
+                    </div>
+                    <div class="aqi-gauge">
+                        <div class="gauge-fill" style="width: 62%;"></div>
+                    </div>
+                    <div class="card-footer">
+                        <span class="risk-level high">High Risk</span>
+                        <i data-lucide="arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Card 5: Agriculture -->
+                <div class="dashboard-card" data-modal="agriculture">
+                    <div class="card-icon">
+                        <i data-lucide="sprout"></i>
+                    </div>
+                    <h3 class="card-title">Agriculture Yield Simulation</h3>
+                    <div class="card-metric">
+                        <span class="metric-value">-18%</span>
+                        <span class="metric-label">Rice Production Decline</span>
+                    </div>
+                    <div class="yield-bars">
+                        <div class="yield-bar" style="height: 80%;"></div>
+                        <div class="yield-bar" style="height: 60%;"></div>
+                        <div class="yield-bar" style="height: 45%;"></div>
+                    </div>
+                    <div class="card-footer">
+                        <span class="risk-level medium">Medium Risk</span>
+                        <i data-lucide="arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Card 6: Traffic -->
+                <div class="dashboard-card" data-modal="traffic">
+                    <div class="card-icon">
+                        <i data-lucide="traffic-cone"></i>
+                    </div>
+                    <h3 class="card-title">Traffic Congestion 2030</h3>
+                    <div class="card-metric">
+                        <span class="metric-value">+92%</span>
+                        <span class="metric-label">Dhaka Congestion Increase</span>
+                    </div>
+                    <div class="traffic-paths">
+                        <div class="traffic-line"></div>
+                        <div class="traffic-line"></div>
+                        <div class="traffic-line"></div>
+                    </div>
+                    <div class="card-footer">
+                        <span class="risk-level high">High Risk</span>
+                        <i data-lucide="arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Digital Twin Map -->
+    <section id="map" class="map-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i data-lucide="map"></i>
+                    Bangladesh Digital Twin Map
+                </h2>
+                <p class="section-subtitle">Interactive climate risk and future projection map</p>
+            </div>
+            <div class="map-container">
+                <div class="map-canvas">
+                    <svg viewBox="0 0 400 600" class="interactive-map">
+                        <!-- Bangladesh Map Regions -->
+                        <g class="map-regions">
+                            <!-- Dhaka -->
+                            <path class="region" data-district="Dhaka" data-risk="85" data-population="25M" data-aqi="195"
+                                  d="M200,180 L220,190 L230,210 L220,230 L200,240 L180,230 L170,210 L180,190 Z"
+                                  fill="rgba(255, 50, 50, 0.3)" stroke="#ff3232" stroke-width="2"/>
+                            
+                            <!-- Chittagong -->
+                            <path class="region" data-district="Chittagong" data-risk="72" data-population="12M" data-aqi="165"
+                                  d="M280,280 L310,290 L320,320 L310,350 L280,360 L250,350 L240,320 L250,290 Z"
+                                  fill="rgba(255, 150, 50, 0.3)" stroke="#ff9632" stroke-width="2"/>
+                            
+                            <!-- Sylhet -->
+                            <path class="region" data-district="Sylhet" data-risk="68" data-population="5M" data-aqi="120"
+                                  d="M240,80 L270,90 L280,120 L270,150 L240,160 L210,150 L200,120 L210,90 Z"
+                                  fill="rgba(255, 200, 50, 0.3)" stroke="#ffc832" stroke-width="2"/>
+                            
+                            <!-- Khulna -->
+                            <path class="region" data-district="Khulna" data-risk="78" data-population="8M" data-aqi="145"
+                                  d="M120,380 L150,390 L160,420 L150,450 L120,460 L90,450 L80,420 L90,390 Z"
+                                  fill="rgba(255, 100, 50, 0.3)" stroke="#ff6432" stroke-width="2"/>
+                            
+                            <!-- Rajshahi -->
+                            <path class="region" data-district="Rajshahi" data-risk="55" data-population="6M" data-aqi="110"
+                                  d="M100,180 L130,190 L140,220 L130,250 L100,260 L70,250 L60,220 L70,190 Z"
+                                  fill="rgba(100, 255, 150, 0.3)" stroke="#64ff96" stroke-width="2"/>
+                            
+                            <!-- Barisal -->
+                            <path class="region" data-district="Barisal" data-risk="70" data-population="4M" data-aqi="130"
+                                  d="M180,380 L210,390 L220,420 L210,450 L180,460 L150,450 L140,420 L150,390 Z"
+                                  fill="rgba(255, 180, 50, 0.3)" stroke="#ffb432" stroke-width="2"/>
+                        </g>
+                    </svg>
+                    <div class="map-legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #ff3232;"></div>
+                            <span>High Risk (80-100)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #ff9632;"></div>
+                            <span>Medium Risk (60-79)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #64ff96;"></div>
+                            <span>Low Risk (0-59)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="map-info" id="mapInfo">
+                    <h3>Hover over districts to see data</h3>
+                    <p>Interactive climate risk assessment for all regions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scenario Simulator -->
+    <section id="simulator" class="simulator">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i data-lucide="sliders"></i>
+                    Scenario Simulator
+                </h2>
+                <p class="section-subtitle">Adjust parameters to see future predictions in real-time</p>
+            </div>
+            <div class="simulator-container">
+                <div class="simulator-controls">
+                    <div class="control-group">
+                        <label class="control-label">
+                            <i data-lucide="cloud-rain"></i>
+                            <span>Rainfall Increase</span>
+                            <span class="control-value" id="rainfallValue">0%</span>
+                        </label>
+                        <input type="range" class="slider" id="rainfallSlider" min="0" max="200" value="0">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">
+                            <i data-lucide="thermometer"></i>
+                            <span>Temperature Rise</span>
+                            <span class="control-value" id="tempValue">0°C</span>
+                        </label>
+                        <input type="range" class="slider" id="tempSlider" min="0" max="50" value="0" step="1">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">
+                            <i data-lucide="waves"></i>
+                            <span>Sea Level Rise</span>
+                            <span class="control-value" id="seaLevelValue">0cm</span>
+                        </label>
+                        <input type="range" class="slider" id="seaLevelSlider" min="0" max="200" value="0">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">
+                            <i data-lucide="users"></i>
+                            <span>Population Growth</span>
+                            <span class="control-value" id="populationValue">0%</span>
+                        </label>
+                        <input type="range" class="slider" id="populationSlider" min="0" max="50" value="0">
+                    </div>
+                </div>
+                
+                <div class="simulator-output">
+                    <div class="future-score">
+                        <h3>Future Sustainability Score</h3>
+                        <div class="score-display">
+                            <div class="score-circle">
+                                <svg viewBox="0 0 200 200">
+                                    <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(0, 245, 255, 0.1)" stroke-width="10"/>
+                                    <circle cx="100" cy="100" r="90" fill="none" stroke="url(#scoreGradient)" stroke-width="10" 
+                                            stroke-dasharray="565" stroke-dashoffset="141" class="score-progress" id="scoreCircle"/>
+                                    <defs>
+                                        <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" style="stop-color:#00f5ff;stop-opacity:1" />
+                                            <stop offset="100%" style="stop-color:#0066ff;stop-opacity:1" />
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                                <div class="score-text">
+                                    <span class="score-number" id="scoreNumber">75</span>
+                                    <span class="score-label">/ 100</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="impact-summary">
+                        <h4>Predicted Impacts</h4>
+                        <div class="impact-item">
+                            <i data-lucide="droplet"></i>
+                            <span>Flood Risk: <strong id="floodRisk">Medium</strong></span>
+                        </div>
+                        <div class="impact-item">
+                            <i data-lucide="sun"></i>
+                            <span>Heat Stress: <strong id="heatStress">Low</strong></span>
+                        </div>
+                        <div class="impact-item">
+                            <i data-lucide="home"></i>
+                            <span>Coastal Displacement: <strong id="displacement">Minimal</strong></span>
+                        </div>
+                        <div class="impact-item">
+                            <i data-lucide="sprout"></i>
+                            <span>Agriculture Impact: <strong id="agriImpact">Stable</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agriculture Future -->
+    <section class="agriculture">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i data-lucide="leaf"></i>
+                    Agriculture Future Engine
+                </h2>
+                <p class="section-subtitle">AI-powered crop yield and soil health predictions</p>
+            </div>
+            <div class="agriculture-grid">
+                <div class="agri-card">
+                    <h3>Crop Yield Forecast 2050</h3>
+                    <div class="crop-chart">
+                        <div class="crop-bar">
+                            <span class="crop-label">Rice</span>
+                            <div class="bar-container">
+                                <div class="bar-fill" style="width: 82%; background: linear-gradient(90deg, #00ff88, #00cc66);"></div>
+                                <span class="bar-value">-18%</span>
+                            </div>
+                        </div>
+                        <div class="crop-bar">
+                            <span class="crop-label">Wheat</span>
+                            <div class="bar-container">
+                                <div class="bar-fill" style="width: 65%; background: linear-gradient(90deg, #ffaa00, #ff8800);"></div>
+                                <span class="bar-value">-35%</span>
+                            </div>
+                        </div>
+                        <div class="crop-bar">
+                            <span class="crop-label">Jute</span>
+                            <div class="bar-container">
+                                <div class="bar-fill" style="width: 90%; background: linear-gradient(90deg, #00ddff, #0099ff);"></div>
+                                <span class="bar-value">-10%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="agri-card">
+                    <h3>AI Crop Recommendation</h3>
+                    <div class="recommendation">
+                        <div class="rec-icon">
+                            <i data-lucide="sparkles"></i>
+                        </div>
+                        <p class="rec-text">Based on climate projections, consider shifting to:</p>
+                        <ul class="rec-list">
+                            <li><i data-lucide="check"></i> Heat-resistant rice varieties</li>
+                            <li><i data-lucide="check"></i> Drought-tolerant crops</li>
+                            <li><i data-lucide="check"></i> Saline-resistant vegetables</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Smart City & Mobility -->
+    <section class="mobility">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i data-lucide="train"></i>
+                    Smart City & Mobility AI
+                </h2>
+                <p class="section-subtitle">Dhaka 2030 traffic and transportation predictions</p>
+            </div>
+            <div class="mobility-content">
+                <div class="traffic-timeline">
+                    <h3>Traffic Congestion Timeline</h3>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-year">2024</div>
+                            <div class="timeline-bar" style="width: 60%;"></div>
+                            <div class="timeline-label">Current</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">2027</div>
+                            <div class="timeline-bar" style="width: 80%;"></div>
+                            <div class="timeline-label">+33%</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">2030</div>
+                            <div class="timeline-bar" style="width: 95%;"></div>
+                            <div class="timeline-label">+92%</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="metro-network">
+                    <h3>Future Metro Network</h3>
+                    <div class="network-map">
+                        <div class="metro-line line-1"></div>
+                        <div class="metro-line line-2"></div>
+                        <div class="metro-line line-3"></div>
+                        <div class="metro-station" style="top: 30%; left: 40%;"></div>
+                        <div class="metro-station" style="top: 50%; left: 60%;"></div>
+                        <div class="metro-station" style="top: 70%; left: 50%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Socio-Economic Panel -->
+    <section class="socioeconomic">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i data-lucide="trending-up"></i>
+                    Socio-Economic Future Panel
+                </h2>
+                <p class="section-subtitle">Economic and social development forecasts</p>
+            </div>
+            <div class="economic-grid">
+                <div class="econ-card">
+                    <div class="econ-icon">
+                        <i data-lucide="dollar-sign"></i>
+                    </div>
+                    <h3>GDP Growth</h3>
+                    <div class="econ-value">+6.8%</div>
+                    <div class="econ-label">Annual Average</div>
+                </div>
+                
+                <div class="econ-card">
+                    <div class="econ-icon">
+                        <i data-lucide="briefcase"></i>
+                    </div>
+                    <h3>Employment</h3>
+                    <div class="econ-value">+12M</div>
+                    <div class="econ-label">New Jobs by 2050</div>
+                </div>
+                
+                <div class="econ-card">
+                    <div class="econ-icon">
+                        <i data-lucide="heart"></i>
+                    </div>
+                    <h3>Poverty Rate</h3>
+                    <div class="econ-value">-8.5%</div>
+                    <div class="econ-label">Reduction Target</div>
+                </div>
+                
+                <div class="econ-card">
+                    <div class="econ-icon">
+                        <i data-lucide="graduation-cap"></i>
+                    </div>
+                    <h3>Education Index</h3>
+                    <div class="econ-value">0.78</div>
+                    <div class="econ-label">HDI Score 2050</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i data-lucide="info"></i>
+                    About BanglaTwin 2050
+                </h2>
+                <p class="section-subtitle">Understanding digital twin technology for Bangladesh</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i data-lucide="cpu"></i>
+                    </div>
+                    <h3>What is a Digital Twin?</h3>
+                    <p>A digital twin is a virtual replica of a physical system that uses real-time data and AI to simulate, predict, and optimize future scenarios.</p>
+                </div>
+                
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i data-lucide="brain"></i>
+                    </div>
+                    <h3>How AI Predictions Work</h3>
+                    <p>Our AI models analyze historical data, climate patterns, demographic trends, and economic indicators to forecast future scenarios with high accuracy.</p>
+                </div>
+                
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i data-lucide="database"></i>
+                    </div>
+                    <h3>Data Sources</h3>
+                    <p>We integrate data from satellite imagery, weather stations, government databases, IoT sensors, and international climate research organizations.</p>
+                </div>
+                
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i data-lucide="target"></i>
+                    </div>
+                    <h3>Mission & Vision</h3>
+                    <p>To empower Bangladesh with predictive insights for climate adaptation, sustainable development, and informed policy-making for a resilient future.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Chatbot -->
+    <div class="chatbot-trigger" id="chatbotTrigger">
+        <i data-lucide="message-circle"></i>
+    </div>
+    
+    <div class="chatbot-window" id="chatbotWindow">
+        <div class="chatbot-header">
+            <h3>Future Bangladesh AI</h3>
+            <button class="chatbot-close" id="chatbotClose">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="bot-message">
+                <i data-lucide="bot"></i>
+                <p>Hello! I'm your AI assistant. Ask me about Bangladesh's future climate, agriculture, or urban development.</p>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" placeholder="Ask about Bangladesh's future..." id="chatInput">
+            <button id="chatSend">
+                <i data-lucide="send"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Template -->
+    <div class="modal" id="dataModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">
+                <i data-lucide="x"></i>
+            </button>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <i data-lucide="globe"></i>
+                        <span>BanglaTwin 2050</span>
+                    </div>
+                    <p>AI-Powered Digital Twin Simulation Engine for Bangladesh's Future</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="#dashboard">Dashboard</a>
+                    <a href="#map">Digital Map</a>
+                    <a href="#simulator">Simulator</a>
+                    <a href="#about">About</a>
+                </div>
+                
+                <div class="footer-social">
+                    <h4>Connect</h4>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i data-lucide="github"></i></a>
+                        <a href="#" class="social-icon"><i data-lucide="twitter"></i></a>
+                        <a href="#" class="social-icon"><i data-lucide="linkedin"></i></a>
+                        <a href="#" class="social-icon"><i data-lucide="mail"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-separator"></div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 BanglaTwin 2050. Built by Ayan Saha</p>
+                <p>Empowering Bangladesh with Predictive Intelligence</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>S
